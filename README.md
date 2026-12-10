@@ -1,4 +1,4 @@
-# unc1069-Threat-Actor-Profile
+# UNC1069 - Threat Actor Profile
 Cyber Threat Intelligence investigation into UNC1069, examining North Korean-linked cyber operations, AI-assisted social engineering, malware, and cryptocurrency targeting.
 UNC1069 | AI-Enabled Cyber Threat Intelligence Investigation
 
