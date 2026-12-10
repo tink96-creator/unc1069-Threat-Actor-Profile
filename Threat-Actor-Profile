@@ -1,0 +1,59 @@
+UNC1069 — Threat Actor Profile
+
+1. Actor Overview
+
+UNC1069 is a cyber threat actor tracked by Google Threat Intelligence Group (GTIG) and Mandiant. Public reporting links the actor to North Korea and describes financially motivated operations targeting cryptocurrency and financial technology organizations.
+
+2. Attribution
+
+* Threat actor: UNC1069
+* Attribution: North Korea-linked
+* Source: Google Threat Intelligence Group / Mandiant
+* Attribution confidence: Use the confidence level stated in the original reporting; do not treat attribution as independently proven.
+
+3. Motivation
+
+Public reporting associates UNC1069 with financially motivated activity, particularly operations involving cryptocurrency and financial technology.
+
+4. Targeting
+
+Reported target areas include:
+
+* Cryptocurrency organizations
+* Web3 companies
+* Financial technology organizations
+* Individuals and organizations connected to digital assets
+
+5. Known Capabilities
+
+Reported activity includes:
+
+* Social engineering
+* Impersonation of trusted contacts
+* Deceptive meeting invitations
+* Credential and browser-data theft
+* Malware deployment
+* Use of AI tools to support parts of its operations
+
+6. Intelligence Assessment
+
+UNC1069 presents a threat to organizations operating in the cryptocurrency and financial technology sectors. Its reported use of social engineering, impersonation, and malware demonstrates the importance of employee awareness, identity verification, and endpoint security.
+
+7. Intelligence Gaps
+
+Further research is needed to establish:
+
+* The full scope of the actor’s targeting.
+* Which reported techniques are consistently used.
+* The relationship between individual malware families and campaigns.
+* What evidence supports claims about AI-assisted activity.
+
+8. Primary Source
+
+Google Cloud / Mandiant — UNC1069 Targets Cryptocurrency with AI-Enabled Social Engineering:
+
+https://cloud.google.com/blog/topics/threat-intelligence/unc1069-targets-cryptocurrency-ai-social-engineering
+
+⸻
+
+Research note: This profile summarizes publicly reported information. Confirmed observations, source assessments, and independent analytical judgments should be distinguished throughout the investigation.
