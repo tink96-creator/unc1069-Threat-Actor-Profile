@@ -1,0 +1,127 @@
+UNC1069 — Indicators of Compromise (IOC) Analysis
+
+1. Overview
+
+Indicators of Compromise (IOCs) are technical artifacts that may help identify malicious activity within an organization’s systems or network.
+
+Mandiant documented multiple network-based and host-based indicators during its investigation of UNC1069.
+
+This analysis focuses on publicly reported indicators associated with the February 2026 intrusion.
+
+2. Network-Based Indicators
+
+The following domains were identified in Mandiant’s investigation.
+
+|Domain (Defanged)   |Reported Purpose                |
+|--------------------|--------------------------------|
+|`mylingocoin[.]com` |Initial payload hosting         |
+|`zoom[.]uswe05[.]us`|Fake Zoom meeting infrastructure|
+|`breakdream[.]com`  |SUGARLOADER command and control |
+|`dreamdie[.]com`    |SUGARLOADER command and control |
+|`support-zoom[.]us` |SILENCELIFT command and control |
+|`supportzm[.]com`   |HYPERCALL command and control   |
+|`zmsupport[.]com`   |HYPERCALL command and control   |
+|`cmailer[.]pro`     |CHROMEPUSH upload server        |
+
+Analysis:
+
+These domains supported different stages of the intrusion, including initial payload delivery, malware communication, and data transfer.
+
+3. Host-Based Indicators
+
+Mandiant also recovered file hashes and file paths associated with malicious programs identified during its forensic investigation.
+
+Examples of reported file locations include:
+
+|Malware    |Reported File Location                             |
+|-----------|---------------------------------------------------|
+|DEEPBREATH |`/Library/Caches/System Settings`                  |
+|SUGARLOADER|`/Library/OSRecovery/SystemUpdater`                |
+|WAVESHAPER |`/Library/Caches/com.apple.mond`                   |
+|HYPERCALL  |`/Library/SystemSettings/com.apple.system.settings`|
+|SILENCELIFT|`/Library/Fonts/com.apple.logd`                    |
+|CHROMEPUSH |`/Library/Caches/chromeext`                        |
+
+Analysis:
+
+The reported file paths used names resembling legitimate macOS system components. This could make suspicious files less noticeable during routine investigations.
+
+File paths alone are not proof of compromise. They must be evaluated alongside file hashes, process activity, timestamps, and other evidence.
+
+4. Malware-Related Indicators
+
+The investigation identified seven malware families:
+
+	●	WAVESHAPER
+	●	HYPERCALL
+	●	HIDDENCALL
+	●	SILENCELIFT
+	●	DEEPBREATH
+	●	SUGARLOADER
+	●	CHROMEPUSH
+
+Their capabilities included remote access, additional payload delivery, credential theft, browser data collection, and information exfiltration.
+
+5. IOC Categories
+
+|IOC Category     |Examples                  |Intelligence Value            |
+|-----------------|--------------------------|------------------------------|
+|Domain names     |C2 and payload domains    |Network investigation         |
+|File paths       |Suspicious macOS locations|Host investigation            |
+|SHA-256 hashes   |Malware file fingerprints |Sample identification         |
+|Network activity |Outbound connections      |Command-and-control detection |
+|Browser artifacts|Unauthorized extensions   |Credential theft investigation|
+
+6. Detection and Defensive Recommendations
+
+Organizations can use the reported indicators to support threat hunting and incident response.
+
+Recommended defensive measures:
+
+	●	Search DNS and proxy logs for reported domains.
+	●	Review outbound connections to suspicious infrastructure.
+	●	Monitor unexpected files in macOS system directories.
+	●	Investigate suspicious Launch Daemon installations.
+	●	Monitor unusual access to browser credentials and macOS Keychain.
+	●	Review unauthorized browser extensions.
+	●	Correlate file hashes with endpoint telemetry.
+	●	Investigate suspicious command execution involving curl and shell interpreters.
+
+7. Intelligence Limitations
+
+IOCs have limitations:
+
+	●	Threat actors can change domains and infrastructure.
+	●	File hashes identify specific samples, not every version of a malware family.
+	●	A domain may change ownership or become inactive.
+	●	File paths can be modified between campaigns.
+	●	An IOC match requires additional investigation before attribution.
+
+The indicators in this report reflect a specific publicly documented intrusion. They should not automatically be treated as evidence of current malicious activity.
+
+8. Intelligence Assessment
+
+The network and host indicators demonstrate that UNC1069 used multiple infrastructure components to support its intrusion.
+
+The combination of payload-hosting domains, command-and-control servers, malicious file paths, and data collection tools provides defenders with multiple opportunities to identify suspicious activity.
+
+Correlating several indicators with behavioral evidence can provide stronger detection than relying on a single domain or file hash.
+
+9. Primary Sources
+
+Google Threat Intelligence Group / Mandiant
+
+UNC1069 Targets Cryptocurrency Sector with New Tooling and AI-Enabled Social Engineering.
+
+Published February 9, 2026.
+
+https://cloud.google.com/blog/topics/threat-intelligence/unc1069-targets-cryptocurrency-ai-social-engineering
+
+MITRE ATT&CK
+
+https://attack.mitre.org/
+
+
+Project: UNC1069 Cyber Threat Intelligence Investigation
+
+Focus: IOC Analysis | OSINT | Threat Hunting | Malware Intelligence | Defensive Security
