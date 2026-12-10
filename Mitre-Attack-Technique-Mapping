@@ -1,0 +1,208 @@
+UNC1069 — MITRE ATT&CK Technique Mapping
+
+1. Purpose
+
+This analysis maps UNC1069’s publicly documented behaviors to the MITRE ATT&CK framework.
+
+The objective is to identify adversary tactics, techniques, and procedures (TTPs) observed during the intrusion investigated by Mandiant.
+
+Mappings are based on documented activity, not assumptions about what the threat actor might have done.
+
+2. Initial Access and Social Engineering
+
+Compromised Telegram Account
+
+Observed behavior:
+UNC1069 used a compromised Telegram account associated with a cryptocurrency executive to establish communication and build trust with the victim.
+
+Analysis:
+The compromised account helped the threat actor impersonate a trusted contact.
+
+Mapping: T1566.003 — Spearphishing via Service (candidate mapping; the use of a compromised account alone does not establish every element of this technique).
+
+ClickFix Social Engineering
+
+Observed behavior:
+The victim was directed to execute commands presented as troubleshooting instructions during a fake Zoom meeting.
+
+Mapping: T1204.004 — Malicious Copy and Paste
+
+Tactic: Execution
+
+Analysis:
+The attacker manipulated the victim into executing malicious commands manually.
+
+3. Execution
+
+Unix Shell Execution
+
+Observed behavior:
+The macOS infection instructions included commands using curl and zsh to retrieve and execute malicious content.
+
+Mapping: T1059.004 — Unix Shell
+
+Tactic: Execution
+
+AppleScript Execution
+
+Observed behavior:
+Mandiant identified evidence of AppleScript execution immediately following the initial infection.
+
+Mapping: T1059.002 — AppleScript
+
+Tactic: Execution
+
+Limitation: The contents of the AppleScript payload were not recovered.
+
+4. Persistence
+
+Launch Daemon
+
+Observed behavior:
+A macOS Launch Daemon was installed to execute SUGARLOADER during system startup.
+
+Mapping: T1543.004 — Launch Daemon
+
+Tactic: Persistence
+
+Analysis:
+This allowed the malicious program to execute automatically during startup.
+
+5. Credential Access
+
+Credentials from macOS Keychain
+
+Observed behavior:
+DEEPBREATH collected credentials stored in the victim’s macOS Keychain.
+
+Mapping: T1555.001 — Keychain
+
+Tactic: Credential Access
+
+Browser Credential Collection
+
+Observed behavior:
+DEEPBREATH and CHROMEPUSH targeted browser information, including credentials and cookies.
+
+Mapping: T1555.003 — Credentials from Web Browsers
+
+Tactic: Credential Access
+
+6. Collection
+
+Data from Local System
+
+Observed behavior:
+DEEPBREATH collected information from:
+
+	●	macOS Keychain
+	●	Chrome, Brave, and Edge
+	●	Telegram
+	●	Apple Notes
+
+Mapping: T1005 — Data from Local System
+
+Tactic: Collection
+
+Input Capture
+
+Observed behavior:
+CHROMEPUSH included capabilities to record keystrokes and observe username and password inputs.
+
+Mapping: T1056.001 — Keylogging
+
+Tactic: Credential Access
+
+7. Command and Control
+
+Ingress Tool Transfer
+
+Observed behavior:
+WAVESHAPER and HYPERCALL downloaded additional malicious components from remote infrastructure.
+
+Mapping: T1105 — Ingress Tool Transfer
+
+Tactic: Command and Control
+
+Application Layer Protocol
+
+Observed behavior:
+The malware communicated with remote command-and-control infrastructure using HTTP and HTTPS.
+
+Mapping: T1071.001 — Web Protocols
+
+Tactic: Command and Control
+
+8. Exfiltration
+
+Exfiltration Over C2 Channel
+
+Observed behavior:
+DEEPBREATH staged collected information in a ZIP archive and transferred it to remote infrastructure using curl.
+
+Mapping: T1041 — Exfiltration Over C2 Channel (candidate mapping requiring confirmation that the transfer used the adversary’s C2 channel).
+
+Tactic: Exfiltration
+
+9. Technique Summary
+
+|ATT&CK ID|Technique                    |Tactic             |
+|---------|-----------------------------|-------------------|
+|T1566.003|Spearphishing via Service    |Initial Access     |
+|T1204.004|Malicious Copy and Paste     |Execution          |
+|T1059.004|Unix Shell                   |Execution          |
+|T1059.002|AppleScript                  |Execution          |
+|T1543.004|Launch Daemon                |Persistence        |
+|T1555.001|Keychain                     |Credential Access  |
+|T1555.003|Credentials from Web Browsers|Credential Access  |
+|T1005    |Data from Local System       |Collection         |
+|T1056.001|Keylogging                   |Credential Access  |
+|T1105    |Ingress Tool Transfer        |Command and Control|
+|T1071.001|Web Protocols                |Command and Control|
+|T1041    |Exfiltration Over C2 Channel |Exfiltration       |
+
+10. Defensive Implications
+
+Organizations can use these findings to improve detection and prevention:
+
+	●	Monitor suspicious terminal commands and shell execution.
+	●	Investigate unauthorized AppleScript activity.
+	●	Monitor unexpected Launch Daemon installations.
+	●	Protect browser credentials and macOS Keychain data.
+	●	Review unexpected browser extensions.
+	●	Monitor unusual outbound connections and data transfers.
+	●	Train employees to recognize ClickFix and impersonation attempts.
+
+11. Analytical Assessment
+
+The investigated intrusion demonstrates how UNC1069 combined social engineering, user-executed commands, multiple malware components, persistence, and credential theft.
+
+The ATT&CK mapping provides a structured way to understand the actor’s reported behavior and identify defensive opportunities.
+
+Not every possible technique is included. Mappings marked as candidates require additional evidence before being treated as confirmed.
+
+12. Sources
+
+Primary threat intelligence report:
+
+Google Threat Intelligence Group / Mandiant — UNC1069 Targets Cryptocurrency Sector with New Tooling and AI-Enabled Social Engineering (February 9, 2026).
+
+https://cloud.google.com/blog/topics/threat-intelligence/unc1069-targets-cryptocurrency-ai-social-engineering
+
+MITRE ATT&CK:
+
+https://attack.mitre.org/
+
+Technique references:
+
+	●	https://attack.mitre.org/techniques/T1204/004/ 
+	●	https://attack.mitre.org/techniques/T1543/004/
+	●	https://attack.mitre.org/techniques/T1555/001/
+	●	https://attack.mitre.org/techniques/T1555/003/
+	●	https://attack.mitre.org/techniques/T1059/004/
+	●	https://attack.mitre.org/techniques/T1059/002/
+
+
+
+Project: UNC1069 Cyber Threat Intelligence Investigation
+Focus: MITRE ATT&CK | TTP Analysis | Threat Intelligence | Defensive Assessment
